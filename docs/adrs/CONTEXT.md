@@ -35,7 +35,7 @@ Optional, descriptive, ignorable without changing any number.
 
 → [ADR 0012 — Analysis files](0012-analysis-files.md)
 → [ADR 0013 — Analysis expressions are strings](0013-analysis-expression-strings.md) (superseded by ADR 0014)
-→ [ADR 0016 — Scenarios continue from other scenarios (`from`)](0016-scenario-continuation.md) (proposed)
+→ [ADR 0016 — Scenarios continue from other scenarios (`from`)](0016-scenario-continuation.md)
 
 ## Related Formats
 

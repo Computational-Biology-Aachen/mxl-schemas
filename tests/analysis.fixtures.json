@@ -869,6 +869,157 @@
      }
     ]
    }
+  },
+  {
+   "name": "from: shared pre-equilibration, bolus and parameter change",
+   "valid": true,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "light",
+      "scenarios": {
+       "dark": {
+        "pre": [
+         {
+          "kind": "steadyState"
+         }
+        ]
+       },
+       "low": {
+        "from": "dark",
+        "parameters": {
+         "PPFD": 50
+        },
+        "simulate": {
+         "kind": "timeCourse",
+         "tEval": [
+          0,
+          1,
+          2
+         ]
+        }
+       },
+       "pulse": {
+        "from": "low",
+        "initial": {
+         "x": {
+          "type": "Mul",
+          "children": [
+           {
+            "type": "Name",
+            "value": "init.x"
+           },
+           {
+            "type": "Num",
+            "value": 2
+           }
+          ]
+         }
+        },
+        "simulate": {
+         "kind": "timeCourse",
+         "tEval": [
+          0,
+          5
+         ]
+        }
+       }
+      },
+      "scans": {
+       "ppfd": {
+        "from": "dark",
+        "over": {
+         "PPFD": [
+          50,
+          100,
+          500
+         ]
+        },
+        "columns": [
+         "x"
+        ],
+        "simulate": {
+         "kind": "steadyState"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "from: no edits in a continuing scenario",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "base": {},
+       "ko": {
+        "from": "base",
+        "edits": [
+         {
+          "removeReaction": "v1"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "from: no edits in a continuing scan",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "base": {}
+      },
+      "scans": {
+       "s": {
+        "from": "base",
+        "over": {
+         "k": [
+          1,
+          2
+         ]
+        },
+        "columns": [
+         "x"
+        ],
+        "edits": [
+         {
+          "addParameter": "q",
+          "value": 1
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
   }
  ]
 }
