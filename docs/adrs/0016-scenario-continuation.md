@@ -1,6 +1,6 @@
 # ADR 0016: Scenarios Continue From Other Scenarios (`from`)
 
-**Status:** Proposed (schema change lands with MxlPy #288 Phase 0)
+**Status:** Accepted (schema since MxlPy #288 Phase 0; mxlweb-core executes it from #288 Phase 1)
 **Scope:** `$defs/scenario`, `$defs/scan` in `v0/analysis.schema.json`; `tests/analysis.fixtures.json`
 
 ---
@@ -17,6 +17,15 @@ A scenario or scan may name another scenario in `from`. It then starts from that
 - It may not have `edits`: continuing needs the same model structure. A different structure is a separate scenario.
 - `from` chains must not form a cycle; `from` must name a scenario of the same analysis.
 - The referenced scenario's recorded output is not repeated in the continuing scenario; output times count on from the referenced scenario's final time, as with `stages`.
+
+Precisely (so that every tool gives the same numbers):
+
+- **Clock.** As with `stages` today, every recorded run integrates on its own clock starting at 0 and only its output times are shifted by the offset (the referenced scenario's last output time). A model whose right-hand side uses `time` therefore sees local time in a continuing scenario, as it does in a stage. `pre` runs and steady states don't move the offset.
+- **Rows.** A continuing scenario's result holds exactly its own output times; a first output time of 0 gives a row at the offset (the referenced scenario's last row is not dropped from the parent, nor repeated by default).
+- **Values.** `param.<id>` / `init.<id>` in the continuing scenario's `parameters` / `initial` refer to the referenced scenario's final values, not to the model's defaults. `initial` sets a variable's absolute value. Initial assignments are not re-evaluated: the state is the referenced scenario's final state, with only the listed variables replaced. A root scenario resolves initial assignments after its `parameters`, as before.
+- **Scoping.** A `pre` run's `set` applies to that run only and is not part of the final state handed on.
+- **Structure.** The continuing scenario runs on the referenced scenario's final structure: its `edits` and those of its last stage.
+- **Pure prefix.** A scenario without `simulate` / `stages`, in an analysis without a default `simulate`, records nothing but its final state (one row at the offset). An analysis-level `simulate` makes every such scenario a recorded run, including the ones others continue from.
 
 ## 3. Rationale
 

@@ -163,7 +163,7 @@ An analysis file is bound to one model. Each entry in `analyses` is one figure o
 
 | Section | What it gives |
 | --- | --- |
-| `scenarios` | Named runs of modified copies of the model (`parameters`, `initial`, structural `edits`, `simulate`, unrecorded `pre` runs, chained `stages`). Columns: `<scenario>.<column>` |
+| `scenarios` | Named runs of modified copies of the model (`parameters`, `initial`, structural `edits`, `simulate`, unrecorded `pre` runs, chained `stages`, `from`: continue from another scenario's final state, ADR 0016). Columns: `<scenario>.<column>` |
 | `simulate` | Default run: `timeCourse` (`tEval`), `protocol` (steps holding parameter values, `pointsPerStep` or `tEval`) or `steadyState` |
 | `scans` | One run per row of scanned values (`over`, relative `scale`, `grid` for a cartesian product); the final values of `columns` form the table `<name>.x`, `<name>.index`, `<name>.<column>` |
 | `mca` | Response coefficients (outputs at steady state vs parameters) and parameter or variable elasticities (rates vs parameters or variables), by central differences as MxlPy's `mca`. Table: `<name>.x` (index into `wrt`), `<name>.<output>` |
