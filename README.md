@@ -133,7 +133,7 @@ A model with an array subtree that references a variable, parameter, time or der
 
 ## Analyses
 
-[`v0/analysis.schema.json`](./v0/analysis.schema.json) (`kind: "analysis"`, `spec_version: "0.1"`) describes what is done *with* a model: simulations, data handling, plots and checks, as plain data any backend can run. GreenSloth runs them in the browser and exports them as MxlPy notebooks; the two are held to the same reference values. It is deliberately much smaller than SED-ML: no fitting, sampling or sensitivity analysis yet.
+[`v0/analysis.schema.json`](./v0/analysis.schema.json) (`kind: "analysis"`, `spec_version` `"0.1"` or `"0.2"`) describes what is done *with* a model: simulations, data handling, plots and checks, as plain data any backend can run. GreenSloth runs them in the browser and exports them as MxlPy notebooks; the two are held to the same reference values. It is deliberately much smaller than SED-ML: no fitting, sampling or sensitivity analysis yet.
 
 ```json
 {
@@ -204,7 +204,11 @@ Arrays combine element-wise and must have equal lengths; a number broadcasts. [`
 
 ### Named ops
 
-An `ops` entry other than `column` names an operation over one scenario's table, with its arguments as plain column names: `pamNpq` (NPQ from a PAM protocol's saturating pulses), `peaks`, `valleys`, `gaussianSmooth`, `gradient`, `diff`, `cumTrapz`, `ojip` (O-J-I-P points of a fluorescence rise) and `range` (a time window). They follow numpy/scipy semantics (`scipy.signal.find_peaks`, `gaussian_filter1d`, `numpy.gradient`, `cumulative_trapezoid`). [`tests/analysis.fixtures.json`](./tests/analysis.fixtures.json) holds valid and invalid analysis documents.
+An `ops` entry other than `column` names an operation over one scenario's table, with its arguments as plain column names: `pamNpq` (NPQ from a PAM protocol's saturating pulses), `peaks`, `valleys`, `gaussianSmooth`, `gradient`, `diff`, `cumTrapz`, `ojip` (O-J-I-P points of a fluorescence rise) and `range` (a time window). They follow numpy/scipy semantics (`scipy.signal.find_peaks`, `gaussian_filter1d`, `numpy.gradient`, `cumulative_trapezoid`).
+
+### Step durations (spec 0.2)
+
+A protocol step's `duration` is a positive number or, since `spec_version` 0.2, an expression over `param.<id>` (`2 * param.t_light`), evaluated against the model's parameter values: a duration can't read a parameter its scenario chain sets. A fit may estimate such a parameter, which moves the switch times. Every 0.1 document is a valid 0.2 document; exporters write 0.2 only when a duration is an expression. [`tests/analysis.fixtures.json`](./tests/analysis.fixtures.json) holds valid and invalid analysis documents.
 
 ## Validation
 

@@ -1020,6 +1020,162 @@
      }
     ]
    }
+  },
+  {
+   "name": "param. step duration: an expression over a parameter",
+   "valid": true,
+   "document": {
+    "spec_version": "0.2",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "simulate": {
+         "kind": "protocol",
+         "steps": [
+          {
+           "duration": 1,
+           "set": {
+            "k": 2
+           }
+          },
+          {
+           "duration": {
+            "type": "Mul",
+            "children": [
+             {
+              "type": "Name",
+              "value": "param.k_on"
+             },
+             {
+              "type": "Num",
+              "value": 2
+             }
+            ]
+           },
+           "set": {}
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: a 0.1 document stays valid as 0.2",
+   "valid": true,
+   "document": {
+    "spec_version": "0.2",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "simulate": {
+         "kind": "protocol",
+         "steps": [
+          {
+           "duration": 1,
+           "set": {
+            "k": 2
+           }
+          },
+          {
+           "duration": 2.5,
+           "set": {}
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: a string is the authoring form, not the file format",
+   "valid": false,
+   "document": {
+    "spec_version": "0.2",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "simulate": {
+         "kind": "protocol",
+         "steps": [
+          {
+           "duration": 1,
+           "set": {
+            "k": 2
+           }
+          },
+          {
+           "duration": "2 * param.k_on",
+           "set": {}
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: a numeric duration stays positive",
+   "valid": false,
+   "document": {
+    "spec_version": "0.2",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "simulate": {
+         "kind": "protocol",
+         "steps": [
+          {
+           "duration": 1,
+           "set": {
+            "k": 2
+           }
+          },
+          {
+           "duration": 0,
+           "set": {}
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
   }
  ]
 }
