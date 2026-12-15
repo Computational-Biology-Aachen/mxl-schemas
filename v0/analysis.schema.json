@@ -22,7 +22,7 @@
         "0.1",
         "0.2"
       ],
-      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014). 0.2 adds expression step durations; every 0.1 document is a valid 0.2 document."
+      "description": "Version of the analysis format (pre-1.0: a minor bump may break, see ADR 0011). Expressions are stored as node trees (ADR 0014). 0.2 adds expression step durations, which a 0.1 document may not use; every 0.1 document is a valid 0.2 document."
     },
     "kind": {
       "type": "string",
@@ -103,6 +103,27 @@
           "analyses": {
             "items": {
               "$ref": "#/$defs/odeRules"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "spec_version": {
+            "const": "0.1"
+          }
+        },
+        "required": [
+          "spec_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "analyses": {
+            "items": {
+              "$ref": "#/$defs/spec01Rules"
             }
           }
         }
@@ -1560,6 +1581,51 @@
                         ]
                       }
                     ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "numericSteps": {
+      "description": "A protocol whose step durations are all numbers (spec_version 0.1).",
+      "properties": {
+        "steps": {
+          "items": {
+            "properties": {
+              "duration": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "spec01Rules": {
+      "description": "spec_version 0.1: no expression step durations (they need 0.2).",
+      "properties": {
+        "simulate": {
+          "$ref": "#/$defs/numericSteps"
+        },
+        "scenarios": {
+          "additionalProperties": {
+            "properties": {
+              "simulate": {
+                "$ref": "#/$defs/numericSteps"
+              },
+              "pre": {
+                "items": {
+                  "$ref": "#/$defs/numericSteps"
+                }
+              },
+              "stages": {
+                "items": {
+                  "properties": {
+                    "simulate": {
+                      "$ref": "#/$defs/numericSteps"
+                    }
                   }
                 }
               }

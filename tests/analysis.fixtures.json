@@ -1176,6 +1176,374 @@
      }
     ]
    }
+  },
+  {
+   "name": "param. step duration: a 0.1 document with numeric durations stays valid",
+   "valid": true,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "simulate": {
+       "kind": "protocol",
+       "steps": [
+        {
+         "duration": 1,
+         "set": {
+          "k": 2
+         }
+        },
+        {
+         "duration": 2.5,
+         "set": {}
+        }
+       ]
+      },
+      "scenarios": {
+       "s": {
+        "pre": [
+         {
+          "kind": "protocol",
+          "steps": [
+           {
+            "duration": 1,
+            "set": {
+             "k": 2
+            }
+           },
+           {
+            "duration": 3,
+            "set": {}
+           }
+          ]
+         }
+        ],
+        "stages": [
+         {
+          "simulate": {
+           "kind": "protocol",
+           "steps": [
+            {
+             "duration": 1,
+             "set": {
+              "k": 2
+             }
+            },
+            {
+             "duration": 4,
+             "set": {}
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: an expression needs spec_version 0.2 (scenario simulate)",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "simulate": {
+         "kind": "protocol",
+         "steps": [
+          {
+           "duration": 1,
+           "set": {
+            "k": 2
+           }
+          },
+          {
+           "duration": {
+            "type": "Mul",
+            "children": [
+             {
+              "type": "Name",
+              "value": "param.k_on"
+             },
+             {
+              "type": "Num",
+              "value": 2
+             }
+            ]
+           },
+           "set": {}
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: an expression needs spec_version 0.2 (analysis simulate)",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "simulate": {
+       "kind": "protocol",
+       "steps": [
+        {
+         "duration": 1,
+         "set": {
+          "k": 2
+         }
+        },
+        {
+         "duration": {
+          "type": "Mul",
+          "children": [
+           {
+            "type": "Name",
+            "value": "param.k_on"
+           },
+           {
+            "type": "Num",
+            "value": 2
+           }
+          ]
+         },
+         "set": {}
+        }
+       ]
+      },
+      "scenarios": {
+       "s": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: an expression needs spec_version 0.2 (pre run)",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "pre": [
+         {
+          "kind": "protocol",
+          "steps": [
+           {
+            "duration": 1,
+            "set": {
+             "k": 2
+            }
+           },
+           {
+            "duration": {
+             "type": "Mul",
+             "children": [
+              {
+               "type": "Name",
+               "value": "param.k_on"
+              },
+              {
+               "type": "Num",
+               "value": 2
+              }
+             ]
+            },
+            "set": {}
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: an expression needs spec_version 0.2 (stage)",
+   "valid": false,
+   "document": {
+    "spec_version": "0.1",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "stages": [
+         {
+          "simulate": {
+           "kind": "timeCourse",
+           "tEval": [
+            0,
+            1
+           ]
+          }
+         },
+         {
+          "simulate": {
+           "kind": "protocol",
+           "steps": [
+            {
+             "duration": 1,
+             "set": {
+              "k": 2
+             }
+            },
+            {
+             "duration": {
+              "type": "Mul",
+              "children": [
+               {
+                "type": "Name",
+                "value": "param.k_on"
+               },
+               {
+                "type": "Num",
+                "value": 2
+               }
+              ]
+             },
+             "set": {}
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "param. step duration: an expression in a stage is valid in 0.2",
+   "valid": true,
+   "document": {
+    "spec_version": "0.2",
+    "kind": "analysis",
+    "model": {
+     "model_id": "m",
+     "kind": "kinetic"
+    },
+    "analyses": [
+     {
+      "id": "a",
+      "scenarios": {
+       "s": {
+        "pre": [
+         {
+          "kind": "protocol",
+          "steps": [
+           {
+            "duration": 1,
+            "set": {
+             "k": 2
+            }
+           },
+           {
+            "duration": {
+             "type": "Mul",
+             "children": [
+              {
+               "type": "Name",
+               "value": "param.k_on"
+              },
+              {
+               "type": "Num",
+               "value": 2
+              }
+             ]
+            },
+            "set": {}
+           }
+          ]
+         }
+        ],
+        "stages": [
+         {
+          "simulate": {
+           "kind": "timeCourse",
+           "tEval": [
+            0,
+            1
+           ]
+          }
+         },
+         {
+          "simulate": {
+           "kind": "protocol",
+           "steps": [
+            {
+             "duration": 1,
+             "set": {
+              "k": 2
+             }
+            },
+            {
+             "duration": {
+              "type": "Mul",
+              "children": [
+               {
+                "type": "Name",
+                "value": "param.k_on"
+               },
+               {
+                "type": "Num",
+                "value": 2
+               }
+              ]
+             },
+             "set": {}
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
   }
  ]
 }

@@ -208,7 +208,7 @@ An `ops` entry other than `column` names an operation over one scenario's table,
 
 ### Step durations (spec 0.2)
 
-A protocol step's `duration` is a positive number or, since `spec_version` 0.2, an expression over `param.<id>` (`2 * param.t_light`), evaluated against the model's parameter values: a duration can't read a parameter its scenario chain sets. A fit may estimate such a parameter, which moves the switch times. Every 0.1 document is a valid 0.2 document; exporters write 0.2 only when a duration is an expression. [`tests/analysis.fixtures.json`](./tests/analysis.fixtures.json) holds valid and invalid analysis documents.
+A protocol step's `duration` is a positive number or, since `spec_version` 0.2, an expression over `param.<id>` (`2 * param.t_light`), evaluated against the model's parameter values: a duration can't read a parameter its scenario chain sets. A fit may estimate such a parameter, which moves the switch times. Every 0.1 document is a valid 0.2 document, but a 0.1 document can't use an expression duration (in `simulate`, a `pre` run or a stage); exporters write 0.2 only when a duration is an expression. [`tests/analysis.fixtures.json`](./tests/analysis.fixtures.json) holds valid and invalid analysis documents.
 
 ## Validation
 
