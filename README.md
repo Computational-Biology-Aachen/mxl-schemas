@@ -206,6 +206,10 @@ Arrays combine element-wise and must have equal lengths; a number broadcasts. [`
 
 An `ops` entry other than `column` names an operation over one scenario's table, with its arguments as plain column names: `pamNpq` (NPQ from a PAM protocol's saturating pulses), `peaks`, `valleys`, `gaussianSmooth`, `gradient`, `diff`, `cumTrapz`, `ojip` (O-J-I-P points of a fluorescence rise) and `range` (a time window). They follow numpy/scipy semantics (`scipy.signal.find_peaks`, `gaussian_filter1d`, `numpy.gradient`, `cumulative_trapezoid`).
 
+### Stages
+
+A scenario's `stages` replace its `simulate` with a chain of phases, each starting from the previous one's final state, and may carry their own `edits`. Every stage is recorded and returned, concatenated in order. Each stage integrates on its own clock from 0 (a right-hand side using `time` sees local time); only its output times are shifted by the previous stages' ends. At a stage boundary the earlier stage's end row (evaluated before the next stage's edits) wins and the later stage's first row is dropped, so the boundary time appears once. A scenario continuing via `from` doesn't repeat its parent's rows ([ADR 0016](./docs/adrs/0016-scenario-continuation.md)).
+
 ### Step durations (spec 0.2)
 
 A protocol step's `duration` is a positive number or, since `spec_version` 0.2, an expression over `param.<id>` (`2 * param.t_light`), evaluated against the model's parameter values: a duration can't read a parameter its scenario chain sets. A fit may estimate such a parameter, which moves the switch times. Every 0.1 document is a valid 0.2 document, but a 0.1 document can't use an expression duration (in `simulate`, a `pre` run or a stage); exporters write 0.2 only when a duration is an expression. [`tests/analysis.fixtures.json`](./tests/analysis.fixtures.json) holds valid and invalid analysis documents.

@@ -557,7 +557,7 @@
     },
     "stage": {
       "type": "object",
-      "description": "One recorded phase of a chain; its output times count on from the last.",
+      "description": "One recorded phase of a chain; it integrates on its own clock from 0 and its output times count on from the previous stage's end.",
       "required": [
         "simulate"
       ],
@@ -622,7 +622,7 @@
             "$ref": "#/$defs/stage"
           },
           "minItems": 1,
-          "description": "Replaces `simulate` with a chain of phases."
+          "description": "Replaces `simulate` with a chain of phases, each starting from the previous one's final state. Every stage is recorded and returned, concatenated in order. Each stage integrates on its own clock from 0 (a right-hand side using `time` sees local time); only its output times are shifted by the sum of the previous stages' ends. At a boundary the earlier stage's end row, evaluated before the next stage's edits, is kept and the later stage's first row is dropped. A `from` parent's rows are not part of the result (ADR 0016)."
         },
         "allowFailure": {
           "type": "boolean",
